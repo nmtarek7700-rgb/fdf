@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مغامرة الفواكه الاستوائية 🍍🥭</title>
+    <!-- خط عربي مبهج وواضح للأطفال -->
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* ألوان الهوية الاستوائية الدافئة */
+            --tropical-teal: #11998e;
+            --tropical-green: #38ef7d;
+            --warm-gold: #FFD166;
+            --sunset-orange: #F77F00;
+            --berry-purple: #7209B7;
+            --coral-pink: #F72585;
+            --cream-bg: #FFFDF7;
+            --card-border: #FFE5B4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Changa', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            /* خلفية متدرجة استوائية مشرقة */
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 50%, #FFD166 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* أوراق استوائية وأشكال عائمة في الخلفية */
+        .tropical-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.25;
+            animation: drift 18s infinite ease-in-out;
+        }
+
+        .floating-item:nth-child(1) { top: 10%; left: 8%; animation-delay: 0s; }
+        .floating-item:nth-child(2) { top: 75%; left: 12%; animation-delay: 3s; font-size: 3rem; }
+        .floating-item:nth-child(3) { top: 20%; right: 10%; animation-delay: 6s; }
+        .floating-item:nth-child(4) { top: 80%; right: 15%; animation-delay: 9s; font-size: 2.8rem; }
+        .floating-item:nth-child(5) { top: 45%; left: 5%; animation-delay: 12s; }
+
+        @keyframes drift {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            50% { transform: translateY(-30px) rotate(15deg) scale(1.1); }
+        }
+
+        /* الحاوية الرئيسية بتصميم إطار مزدوج ملون */
+        .game-wrapper {
+            position: relative;
+            z-index: 2;
+            background: var(--cream-bg);
+            width: 100%;
+            max-width: 650px;
+            border-radius: 36px;
+            padding: 25px;
+            box-shadow: 
+                0 0 0 6px #FFD166,
+                0 0 0 12px #F77F00,
+                0 25px 50px rgba(0, 0, 0, 0.22);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        /* الشريط العلوي: العداد والنجوم */
+        .top-hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            background: linear-gradient(90deg, #FFF3D1, #FFE8CC);
+            padding: 12px 20px;
+            border-radius: 24px;
+            border: 3px solid #FFD166;
+        }
+
+        .hud-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #5A3E1B;
+            background: #FFFFFF;
+            padding: 6px 16px;
+            border-radius: 18px;
+            box-shadow: 0 4px 0 #E6C27A;
+        }
+
+        .hud-badge span.val {
+            color: var(--sunset-orange);
+            font-size: 1.4rem;
+        }
+
+        /* شريط التقدم الاستوائي */
+        .progress-track {
+            width: 100%;
+            height: 22px;
+            background: #EFE6D5;
+            border-radius: 50px;
+            padding: 3px;
+            margin-bottom: 22px;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 10%;
+            background: linear-gradient(90deg, #F77F00, #F72585, #7209B7);
+            border-radius: 50px;
+            transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .progress-bar-fill::after {
+            content: '🦜';
+            position: absolute;
+            left: -10px;
+            top: -8px;
+            font-size: 1.4rem;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+        }
+
+        /* منطقة السؤال بتصميم لافتة سحابية/خشبية مبهجة */
+        .question-banner {
+            background: linear-gradient(135deg, #7209B7 0%, #B5179E 100%);
+            color: #FFFFFF;
+            padding: 20px 25px;
+            border-radius: 28px;
+            margin-bottom: 26px;
+            position: relative;
+            box-shadow: 0 10px 0 #480CA8, 0 15px 25px rgba(114, 9, 183, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            border: 3px solid #FF9E00;
+        }
+
+        .melody-btn {
+            background: #FFD166;
+            color: #5A3E1B;
+            border: none;
+            width: 58px;
+            height: 58px;
+            border-radius: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #D99B00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .melody-btn:hover {
+            transform: scale(1.08) rotate(-5deg);
+        }
+
+        .melody-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #D99B00;
+        }
+
+        .melody-btn.ringing {
+            animation: bellRing 0.5s infinite alternate;
+        }
+
+        @keyframes bellRing {
+            0% { transform: rotate(-15deg) scale(1.1); }
+            100% { transform: rotate(15deg) scale(1.1); }
+        }
+
+        #question-label {
+            font-size: 1.9rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+            letter-spacing: 0.5px;
+        }
+
+        /* شبكة بطاقات الفواكه ثلاثية الأبعاد */
+        .cards-arena {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 18px;
+            margin-bottom: 10px;
+            perspective: 1000px;
+        }
+
+        .fruit-card {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF8EB 100%);
+            border: 4px solid #FFD166;
+            border-radius: 28px;
+            padding: 22px 15px;
+            cursor: pointer;
+            box-shadow: 0 9px 0 #F4A261, 0 14px 20px rgba(244, 162, 97, 0.25);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            user-select: none;
+        }
+
+        .fruit-card:hover {
+            transform: translateY(-7px) scale(1.04);
+            border-color: var(--sunset-orange);
+            box-shadow: 0 14px 0 #E76F51, 0 20px 25px rgba(231, 111, 81, 0.3);
+        }
+
+        .fruit-card:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #F4A261;
+        }
+
+        .fruit-art {
+            width: 110px;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 6px 8px rgba(0,0,0,0.14));
+            transition: transform 0.3s ease;
+        }
+
+        .fruit-art svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .fruit-card:hover .fruit-art {
+            transform: scale(1.12) rotate(5deg);
+        }
+
+        /* تفاعل البطاقة الصحيحة: دوران وتكبير وتوهج أخضر */
+        .fruit-card.is-correct {
+            background: linear-gradient(180deg, #D8F3DC 0%, #95D5B2 100%);
+            border-color: #2D6A4F;
+            box-shadow: 0 9px 0 #1B4332, 0 0 30px rgba(56, 239, 125, 0.8);
+            animation: spinZoomCorrect 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            z-index: 5;
+        }
+
+        @keyframes spinZoomCorrect {
+            0% { transform: scale(1) rotate(0deg); }
+            40% { transform: scale(1.22) rotate(12deg); }
+            70% { transform: scale(1.15) rotate(-8deg); }
+            100% { transform: scale(1.12) rotate(0deg); }
+        }
+
+        /* تفاعل البطاقة الخاطئة: اهتزاز مطاطي مرح */
+        .fruit-card.is-wrong {
+            background: linear-gradient(180deg, #FFE5EC 0%, #FFC2D1 100%);
+            border-color: #FB6F92;
+            box-shadow: 0 9px 0 #FF8FAB;
+            animation: rubberWobble 0.6s ease;
+        }
+
+        @keyframes rubberWobble {
+            0% { transform: scale3d(1, 1, 1); }
+            25% { transform: scale3d(1.18, 0.82, 1) rotate(-4deg); }
+            45% { transform: scale3d(0.85, 1.15, 1) rotate(4deg); }
+            65% { transform: scale3d(1.08, 0.92, 1) rotate(-2deg); }
+            85% { transform: scale3d(0.96, 1.04, 1) rotate(1deg); }
+            100% { transform: scale3d(1, 1, 1); }
+        }
+
+        /* شاشات البداية والنهاية المتراكبة */
+        .overlay-screen {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, #FFFDF7 0%, #FFF1D0 100%);
+            border-radius: 36px;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .overlay-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.95);
+        }
+
+        .hero-fruits {
+            font-size: 4rem;
+            margin-bottom: 12px;
+            animation: bounceFloat 2s infinite ease-in-out;
+        }
+
+        @keyframes bounceFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .game-main-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--berry-purple);
+            text-shadow: 2px 2px 0 #FFD166;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .game-desc {
+            font-size: 1.25rem;
+            color: #6B4E2E;
+            font-weight: 700;
+            margin-bottom: 25px;
+            max-width: 440px;
+        }
+
+        .action-pill-btn {
+            background: linear-gradient(135deg, #F77F00 0%, #F72585 100%);
+            color: #FFFFFF;
+            border: none;
+            padding: 16px 45px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #9B1152, 0 15px 25px rgba(247, 37, 133, 0.35);
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-pill-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+        }
+
+        .action-pill-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 3px 0 #9B1152;
+        }
+
+        /* عناصر شاشة النهاية */
+        .crown-trophy {
+            font-size: 5.5rem;
+            animation: crownPulse 1.5s infinite ease-in-out;
+            filter: drop-shadow(0 8px 15px rgba(247, 127, 0, 0.35));
+        }
+
+        @keyframes crownPulse {
+            0%, 100% { transform: scale(1) rotate(-4deg); }
+            50% { transform: scale(1.12) rotate(4deg); }
+        }
+
+        .final-card {
+            background: #FFFFFF;
+            border: 4px solid #38ef7d;
+            border-radius: 28px;
+            padding: 20px 40px;
+            margin: 15px 0;
+            box-shadow: 0 10px 25px rgba(17, 153, 142, 0.15);
+        }
+
+        .final-digits {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--tropical-teal);
+            line-height: 1.1;
+        }
+
+        .crowns-rating {
+            font-size: 2.2rem;
+            margin-top: 8px;
+            letter-spacing: 4px;
+        }
+
+        .final-praise {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #5A3E1B;
+            background: #FFF3D1;
+            padding: 10px 24px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* لافتة التفاعل الفوري (Reaction Toast) */
+        .reaction-toast {
+            position: fixed;
+            top: 16%;
+            left: 50%;
+            transform: translate(-50%, -30px) scale(0);
+            background: #FFFFFF;
+            padding: 16px 34px;
+            border-radius: 50px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            z-index: 100;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.22);
+            pointer-events: none;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+            opacity: 0;
+            white-space: nowrap;
+        }
+
+        .reaction-toast.visible {
+            transform: translate(-50%, 0) scale(1);
+            opacity: 1;
+        }
+
+        .reaction-toast.success {
+            border: 4px solid #38ef7d;
+            color: #11998e;
+        }
+
+        .reaction-toast.retry {
+            border: 4px solid #F77F00;
+            color: #D62828;
+        }
+
+        /* جزيئات الألعاب النارية والقلوب والتيجان */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 99;
+            font-size: 2.2rem;
+            animation: particleExplode 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes particleExplode {
+            0% {
+                transform: translate(0, 0) scale(0.4) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--dx), var(--dy)) scale(1.4) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* إيموجي التفكير المرح عند الخطأ */
+        .funny-pop {
+            position: fixed;
+            pointer-events: none;
+            z-index: 99;
+            font-size: 2.8rem;
+            animation: popAndFade 1.2s ease-out forwards;
+        }
+
+        @keyframes popAndFade {
+            0% { transform: translate(-50%, 0) scale(0.2); opacity: 0; }
+            30% { transform: translate(-50%, -35px) scale(1.2); opacity: 1; }
+            80% { transform: translate(-50%, -55px) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -75px) scale(0.8); opacity: 0; }
+        }
+
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 520px) {
+            .game-wrapper { padding: 18px; border-radius: 28px; }
+            .top-hud { padding: 10px 12px; }
+            .hud-badge { font-size: 1.05rem; padding: 5px 12px; }
+            #question-label { font-size: 1.45rem; }
+            .melody-btn { width: 48px; height: 48px; font-size: 1.5rem; }
+            .fruit-art { width: 85px; height: 85px; }
+            .cards-arena { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            .game-main-title { font-size: 1.8rem; }
+            .reaction-toast { font-size: 1.35rem; padding: 12px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية استوائية متحركة -->
+    <div class="tropical-bg">
+        <span class="floating-item">🌴</span>
+        <span class="floating-item">🌺</span>
+        <span class="floating-item">🦜</span>
+        <span class="floating-item">☀️</span>
+        <span class="floating-item">🍃</span>
+    </div>
+
+    <div class="game-wrapper">
+        <!-- شاشة البداية -->
+        <div class="overlay-screen" id="startScreen">
+            <div class="hero-fruits">🍍 🍒 🥝 🥭</div>
+            <h1 class="game-main-title">مغامرة الفواكه الاستوائية</h1>
+            <p class="game-desc">اكتشف 10 فواكه لذيذة ومختلفة واجمع التيجان الذهبية دون أي تكرار!</p>
+            <button class="action-pill-btn" id="startBtn">
+                <span>🚀</span> انطلق الآن
+            </button>
+        </div>
+
+        <!-- شاشة النهاية -->
+        <div class="overlay-screen hidden" id="endScreen">
+            <div class="crown-trophy">👑</div>
+            <h1 class="game-main-title">أتممت المغامرة بنجاح!</h1>
+            <div class="final-card">
+                <div class="final-digits"><span id="finalScoreText">0</span> / 10</div>
+                <div class="crowns-rating" id="crownsDisplay">👑👑👑👑👑</div>
+            </div>
+            <div class="final-praise" id="finalPraiseText">أنت بطل الغابة الاستوائية! 🌟</div>
+            <button class="action-pill-btn" id="restartBtn">
+                <span>🔄</span> مغامرة جديدة
+            </button>
+        </div>
+
+        <!-- واجهة اللعب الرئيسية -->
+        <div class="top-hud">
+            <div class="hud-badge">
+                <span>التحدي:</span>
+                <span class="val" id="qCounter">1</span>
+                <span>/ 10</span>
+            </div>
+            <div class="hud-badge">
+                <span>التيجان:</span>
+                <span class="val" id="scoreCounter">0</span>
+                <span>👑</span>
+            </div>
+        </div>
+
+        <!-- شريط التقدم -->
+        <div class="progress-track">
+            <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+
+        <!-- لافتة السؤال -->
+        <div class="question-banner">
+            <button class="melody-btn" id="replayMelodyBtn" title="استمع للنغمة">🔔</button>
+            <h2 id="question-label">أين الأناناس؟</h2>
+        </div>
+
+        <!-- شبكة بطاقات الفواكه -->
+        <div class="cards-arena" id="cardsArena"></div>
+    </div>
+
+    <!-- لافتة التشجيع والتفاعل -->
+    <div class="reaction-toast" id="reactionToast"></div>
+
+    <script>
+        // ==================== 10 فواكه برسومات SVG مخصصة لضمان الظهور 100% على كل الأجهزة ====================
+        const TROPICAL_FRUITS = [
+            {
+                name: 'الأناناس',
+                svg: `<svg viewBox="0 0 120 120">
+                    <path d="M60 12 L48 36 L60 30 L72 36 Z" fill="#2D6A4F"/>
+                    <path d="M42 18 L52 38 L60 32 Z" fill="#40916C"/>
+                    <path d="M78 18 L68 38 L60 32 Z" fill="#40916C"/>
+                    <path d="M35 28 L50 42 L58 36 Z" fill="#52B788"/>
+                    <path d="M85 28 L70 42 L62 36 Z" fill="#52B788"/>
+                    <ellipse cx="60" cy="74" rx="30" ry="36" fill="#FFB703" stroke="#E85D04" stroke-width="3"/>
+                    <path d="M36 60 L84 88 M34 76 L76 102 M44 46 L86 72 M84 60 L36 88 M86 76 L44 102 M76 46 L34 72" stroke="#E85D04" stroke-width="2.5" stroke-linecap="round"/>
+                    <ellipse cx="48" cy="60" rx="5" ry="10" fill="#FFF3B0" opacity="0.6" transform="rotate(-20 48 60)"/>
+                </svg>`
+            },
+            {
+                name: 'الكرز',
+                svg: `<svg viewBox="0 0 120 120">
+                    <path d="M40 72 Q52 32 76 18" fill="none" stroke="#386641" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M80 76 Q74 42 76 18" fill="none" stroke="#386641" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M76 18 Q98 14 102 30 Q84 34 76 18 Z" fill="#6A994E" stroke="#386641" stroke-width="2"/>
+                    <circle cx="38" cy="82" r="22" fill="#D90429" stroke="#8D0801" stroke-width="3"/>
+                    <circle cx="80" cy="84" r="22" fill="#EF233C" stroke="#8D0801" stroke-width="3"/>
+                    <ellipse cx="31" cy="74" rx="5" ry="8" fill="#FFCCD5" opacity="0.75" transform="rotate(-25 31 74)"/>
+                    <ellipse cx="73" cy="76" rx="5" ry="8" fill="#FFCCD5" opacity="0.75" transform="rotate(-25 73 76)"/>
+                </svg>`
+            },
+            {
+                name: 'الكيوي',
+                svg: `<svg viewBox="0 0 120 120">
+                    <ellipse cx="45" cy="64" rx="32" ry="38" fill="#7F4F24" stroke="#582F0E" stroke-width="3"/>
+                    <ellipse cx="72" cy="64" rx="34" ry="40" fill="#8AC926" stroke="#582F0E" stroke-width="4"/>
+                    <ellipse cx="72" cy="64" rx="14" ry="18" fill="#E9F5DB"/>
+                    <g fill="#2B2D42">
+                        <circle cx="72" cy="41" r="2.2"/><circle cx="72" cy="87" r="2.2"/>
+                        <circle cx="53" cy="64" r="2.2"/><circle cx="91" cy="64" r="2.2"/>
+                        <circle cx="58" cy="48" r="2.2"/><circle cx="86" cy="48" r="2.2"/>
+                        <circle cx="58" cy="80" r="2.2"/><circle cx="86" cy="80" r="2.2"/>
+                    </g>
+                </svg>`
+            },
+            {
+                name: 'المانجو',
+                svg: `<svg viewBox="0 0 120 120">
+                    <path d="M58 22 L62 10" stroke="#582F0E" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M60 16 Q86 10 92 26 Q72 30 60 16 Z" fill="#40916C"/>
+                    <path d="M60 22 C92 22, 102 58, 86 88 C74 108, 44 108, 34 90 C22 70, 32 22, 60 22 Z" fill="url(#mangoGrad)" stroke="#E85D04" stroke-width="3"/>
+                    <defs>
+                        <linearGradient id="mangoGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FF5400"/>
+                            <stop offset="50%" stop-color="#FFBD00"/>
+                            <stop offset="100%" stop-color="#8AC926"/>
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="47" cy="48" rx="6" ry="14" fill="#FFF3B0" opacity="0.65" transform="rotate(-20 47 48)"/>
+                </svg>`
+            },
+            {
+                name: 'الخوخ',
+                svg: `<svg viewBox="0 0 120 120">
+                    <path d="M60 28 L60 14" stroke="#6F4E37" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M60 20 Q84 12 90 28 Q72 32 60 20 Z" fill="#52B788" stroke="#2D6A4F" stroke-width="2"/>
+                    <path d="M60 32 C34 22, 18 48, 24 76 C30 98, 52 106, 60 104 C68 106, 90 98, 96 76 C102 48, 86 22, 60 32 Z" fill="url(#peachGrad)" stroke="#E07A5F" stroke-width="3"/>
+                    <path d="M60 32 C54 54, 54 82, 60 104" fill="none" stroke="#E07A5F" stroke-width="3" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="peachGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FF758F"/>
+                            <stop offset="60%" stop-color="#FFB5A7"/>
+                            <stop offset="100%" stop-color="#FFD166"/>
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="40" cy="52" rx="6" ry="12" fill="#FFFFFF" opacity="0.6" transform="rotate(-25 40 52)"/>
+                </svg>`
+            },
+            {
+                name: 'الكمثرى',
+                svg: `<svg viewBox="0 0 120 120">
+                    <path d="M60 22 L64 10" stroke="#6F4E37" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M62 16 Q82 12 86 24 Q70 28 62 16 Z" fill="#40916C"/>
+                    <path d="M60 22 C74 22, 78 42, 84 56 C94 74, 92 104, 60 104 C28 104, 26 74, 36 56 C42 42, 46 22, 60 22 Z" fill="#B5E48C" stroke="#52B788" stroke-width="3"/>
+                    <ellipse cx="45" cy="74" rx="6" ry="14" fill="#FFFFFF" opacity="0.6" transform="rotate(-15 45 74)"/>
+                </svg>`
+            },
+            {
+                name: 'جوز الهند',
+                svg: `<svg viewBox="0 0 120 120">
+                    <circle cx="48" cy="58" r="34" fill="#6F4E37" stroke="#4A3222" stroke-width="3"/>
+                    <circle cx="72" cy="68" r="32" fill="#7F5539" stroke="#4A3222" stroke-width="3.5"/>
+                    <circle cx="72" cy="68" r="24" fill="#FFFFFF"/>
+                    <circle cx="72" cy="68" r="14" fill="#E0FBFC"/>
+                    <circle cx="38" cy="46" r="2.5" fill="#3D2516"/>
+                    <circle cx="46" cy="42" r="2.5" fill="#3D2516"/>
+                </svg>`
+            },
+            {
+                name: 'التوت',
+                svg: `<svg viewBox="0 0 120 120">
+                    <path d="M36 28 L52 40 L60 24 L68 40 L84 28 L76 46 L44 46 Z" fill="#52B788" stroke="#2D6A4F" stroke-width="2"/>
+                    <g fill="#7209B7" stroke="#3A0CA3" stroke-width="2.5">
+                        <circle cx="48" cy="52" r="11"/><circle cx="72" cy="52" r="11"/><circle cx="60" cy="50" r="11"/>
+                        <circle cx="42" cy="68" r="11"/><circle cx="78" cy="68" r="11"/><circle cx="60" cy="68" r="12"/>
+                        <circle cx="48" cy="84" r="11"/><circle cx="72" cy="84" r="11"/><circle cx="60" cy="94" r="11"/>
+                    </g>
+                    <circle cx="45" cy="49" r="3" fill="#E0AAFF"/><circle cx="69" cy="49" r="3" fill="#E0AAFF"/>
+                    <circle cx="57" cy="64" r="3.5" fill="#E0AAFF"/><circle cx="57" cy="90" r="3" fill="#E0AAFF"/>
+                </svg>`
+            },
+            {
+                name: 'الرمان',
+                svg: `<svg viewBox="0 0 120 120">
+                    <path d="M48 28 L44 14 L54 22 L60 12 L66 22 L76 14 L72 28 Z" fill="#C9184A" stroke="#800F2F" stroke-width="2.5"/>
+                    <circle cx="60" cy="66" r="38" fill="#D90429" stroke="#800F2F" stroke-width="3.5"/>
+                    <path d="M62 46 C82 46, 90 62, 84 82 C74 88, 60 82, 58 66 Z" fill="#FFF0F3"/>
+                    <g fill="#A4133C">
+                        <circle cx="68" cy="56" r="4"/><circle cx="78" cy="60" r="4"/>
+                        <circle cx="66" cy="68" r="4"/><circle cx="76" cy="72" r="4"/><circle cx="72" cy="80" r="3.5"/>
+                    </g>
+                    <ellipse cx="38" cy="52" rx="5" ry="12" fill="#FFCCD5" opacity="0.6" transform="rotate(-25 38 52)"/>
+                </svg>`
+            },
+            {
+                name: 'التين',
+                svg: `<svg viewBox="0 0 120 120">
+                    <path d="M48 22 C58 22, 62 36, 70 48 C82 64, 80 96, 48 96 C16 96, 14 64, 26 48 C34 36, 38 22, 48 22 Z" fill="#5A189A" stroke="#3C096C" stroke-width="3"/>
+                    <path d="M76 32 C84 32, 88 44, 94 54 C104 68, 102 96, 76 96 C50 96, 48 68, 58 54 C64 44, 68 32, 76 32 Z" fill="#7B2CBF" stroke="#3C096C" stroke-width="3"/>
+                    <path d="M76 40 C81 40, 84 48, 88 56 C96 68, 94 88, 76 88 C58 88, 56 68, 64 56 C68 48, 71 40, 76 40 Z" fill="#FF4D6D"/>
+                    <g fill="#FFE5EC">
+                        <circle cx="76" cy="62" r="1.8"/><circle cx="70" cy="70" r="1.8"/><circle cx="82" cy="70" r="1.8"/>
+                        <circle cx="73" cy="78" r="1.8"/><circle cx="79" cy="78" r="1.8"/><circle cx="76" cy="83" r="1.8"/>
+                    </g>
+                </svg>`
+            }
+        ];
+
+        const TOTAL_QUESTIONS = 10;
+        let questionDeck = []; // مصفوفة الأسئلة المرتبة عشوائياً بدون أي تكرار
+        let questionNumber = 0;
+        let crownsScore = 0;
+        let choicesPerRound = 2;
+        let roundLocked = false;
+
+        // ==================== محرك الصوت المبتكر (Web Audio API) ====================
+        let audioCtx = null;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // نغمة السؤال: إيقاع ماريمبا/إكسيليفون على سلم صول الكبير (G Major)
+        function playMarimbaQuestion() {
+            ensureAudio();
+            const bellBtn = document.getElementById('replayMelodyBtn');
+            bellBtn.classList.add('ringing');
+
+            // نغمات سلم صول الكبير: G4, B4, D5, E5, G5
+            const scaleNotes = [392.00, 493.88, 587.33, 659.25, 783.99];
+            scaleNotes.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.11);
+
+                const start = audioCtx.currentTime + idx * 0.11;
+                gain.gain.setValueAtTime(0.001, start);
+                gain.gain.linearRampToValueAtTime(0.28, start + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(start);
+                osc.stop(start + 0.3);
+            });
+
+            setTimeout(() => bellBtn.classList.remove('ringing'), 650);
+        }
+
+        // نغمة الإجابة الصحيحة: لحن انتصار سريع مع أجراس سحرية متلألئة
+        function playMagicVictory() {
+            ensureAudio();
+            // نغمات احتفالية صاعدة: F5, A5, C6, F6
+            const chordNotes = [698.46, 880.00, 1046.50, 1396.91];
+            chordNotes.forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                const t = audioCtx.currentTime + i * 0.09;
+                osc.frequency.setValueAtTime(freq, t);
+
+                gain.gain.setValueAtTime(0.001, t);
+                gain.gain.linearRampToValueAtTime(0.25, t + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(t);
+                osc.stop(t + 0.48);
+            });
+
+            // تأثير بريق الأجراس السحرية (Sparkle Chimes)
+            for (let s = 0; s < 6; s++) {
+                const chime = audioCtx.createOscillator();
+                const cGain = audioCtx.createGain();
+                chime.type = 'sine';
+                const startT = audioCtx.currentTime + 0.25 + (s * 0.06);
+                chime.frequency.setValueAtTime(1600 + (s * 220), startT);
+
+                cGain.gain.setValueAtTime(0.12, startT);
+                cGain.gain.exponentialRampToValueAtTime(0.001, startT + 0.2);
+
+                chime.connect(cGain);
+                cGain.connect(audioCtx.destination);
+                chime.start(startT);
+                chime.stop(startT + 0.22);
+            }
+        }
+
+        // نغمة الإجابة الخاطئة: صوت "بوينغ" (Boing) كرتوني مطاطي لطيف
+        function playCartoonBoing() {
+            ensureAudio();
+            const osc = audioCtx.createOscillator();
+            const lfo = audioCtx.createOscillator();
+            const lfoGain = audioCtx.createGain();
+            const mainGain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            const now = audioCtx.currentTime;
+            osc.frequency.setValueAtTime(240, now);
+            osc.frequency.exponentialRampToValueAtTime(480, now + 0.18);
+            osc.frequency.exponentialRampToValueAtTime(290, now + 0.42);
+
+            // تموج مطاطي للصوت
+            lfo.frequency.setValueAtTime(18, now);
+            lfoGain.gain.setValueAtTime(35, now);
+            lfo.connect(lfoGain);
+            lfoGain.connect(osc.frequency);
+
+            mainGain.gain.setValueAtTime(0.22, now);
+            mainGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+            osc.connect(mainGain);
+            mainGain.connect(audioCtx.destination);
+
+            osc.start(now);
+            lfo.start(now);
+            osc.stop(now + 0.46);
+            lfo.stop(now + 0.46);
+        }
+
+        // معزوفة النهاية الاحتفالية بإيقاع استوائي مبهج
+        function playGrandFinale() {
+            ensureAudio();
+            const song = [
+                { f: 587.33, d: 0.00 }, // D5
+                { f: 739.99, d: 0.14 }, // F#5
+                { f: 880.00, d: 0.28 }, // A5
+                { f: 1174.66, d: 0.42 }, // D6
+                { f: 987.77, d: 0.62 }, // B5
+                { f: 1174.66, d: 0.78 }, // D6
+                { f: 1479.98, d: 1.00 }  // F#6
+            ];
+
+            song.forEach(note => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                const t = audioCtx.currentTime + note.d;
+                osc.frequency.setValueAtTime(note.f, t);
+
+                gain.gain.setValueAtTime(0.001, t);
+                gain.gain.linearRampToValueAtTime(0.28, t + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(t);
+                osc.stop(t + 0.48);
+            });
+        }
+
+        // ==================== منطق التحديات والأسئلة بدون تكرار ====================
+        const cardsArena = document.getElementById('cardsArena');
+        const questionLabel = document.getElementById('question-label');
+        const qCounter = document.getElementById('qCounter');
+        const scoreCounter = document.getElementById('scoreCounter');
+        const progressBar = document.getElementById('progressBar');
+        const reactionToast = document.getElementById('reactionToast');
+
+        // خلط الفواكه عشوائياً (Fisher-Yates Shuffle) لضمان عدم تكرار أي سؤال
+        function buildUniqueQuestionDeck() {
+            const deck = [...TROPICAL_FRUITS];
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+            return deck.slice(0, TOTAL_QUESTIONS);
+        }
+
+        function refreshTopBar() {
+            qCounter.textContent = questionNumber;
+            scoreCounter.textContent = crownsScore;
+            const pct = (questionNumber / TOTAL_QUESTIONS) * 100;
+            progressBar.style.width = `${pct}%`;
+        }
+
+        function loadNextChallenge() {
+            if (questionNumber >= TOTAL_QUESTIONS) {
+                openEndScreen();
+                return;
+            }
+
+            // سحب الفاكهة التالية من القائمة غير المكررة
+            const targetFruit = questionDeck[questionNumber];
+            questionNumber++;
+            refreshTopBar();
+            roundLocked = false;
+            cardsArena.innerHTML = '';
+
+            // تجهيز الخيارات العشوائية (الفاكهة الصحيحة + مشتتات مختلفة)
+            const otherFruits = TROPICAL_FRUITS.filter(item => item.name !== targetFruit.name);
+            for (let i = otherFruits.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [otherFruits[i], otherFruits[j]] = [otherFruits[j], otherFruits[i]];
+            }
+
+            const roundChoices = [targetFruit, ...otherFruits.slice(0, choicesPerRound - 1)];
+            for (let i = roundChoices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [roundChoices[i], roundChoices[j]] = [roundChoices[j], roundChoices[i]];
+            }
+
+            questionLabel.textContent = `أين ${targetFruit.name}؟`;
+
+            roundChoices.forEach(item => {
+                const card = document.createElement('button');
+                card.className = 'fruit-card';
+                card.setAttribute('aria-label', item.name);
+                card.innerHTML = `<div class="fruit-art">${item.svg}</div>`;
+                card.addEventListener('click', () => evaluateChoice(card, item.name === targetFruit.name));
+                cardsArena.appendChild(card);
+            });
+
+            setTimeout(playMarimbaQuestion, 300);
+        }
+
+        function evaluateChoice(cardEl, isRight) {
+            if (roundLocked) return;
+
+            if (isRight) {
+                roundLocked = true;
+                crownsScore++;
+                scoreCounter.textContent = crownsScore;
+                cardEl.classList.add('is-correct');
+
+                playMagicVictory();
+                triggerFireworksAndCrowns(cardEl);
+
+                const praisePhrases = [
+                    'يا سلام عليك! 🚀',
+                    'مبدع وذكي! 👑',
+                    'إجابة خارقة! ⚡',
+                    'أنت نجم اليوم! 🌟'
+                ];
+                showToast(praisePhrases[Math.floor(Math.random() * praisePhrases.length)], 'success');
+
+                setTimeout(() => {
+                    hideToast();
+                    // زيادة عدد الخيارات تدريجياً لزيادة المتعة والتحدي
+                    if (crownsScore % 3 === 0 && choicesPerRound < 4) {
+                        choicesPerRound++;
+                    }
+                    loadNextChallenge();
+                }, 1750);
+
+            } else {
+                cardEl.classList.add('is-wrong');
+                playCartoonBoing();
+                triggerFunnyReaction(cardEl);
+
+                const retryPhrases = [
+                    'أوبس! جرب مرة ثانية 🙈',
+                    'قريبة جداً! 💡',
+                    'ركز يا بطل 🧐',
+                    'حاول مجدداً 🤭'
+                ];
+                showToast(retryPhrases[Math.floor(Math.random() * retryPhrases.length)], 'retry');
+
+                setTimeout(() => {
+                    cardEl.classList.remove('is-wrong');
+                    hideToast();
+                }, 1150);
+            }
+        }
+
+        // ==================== التأثيرات البصرية والريكشنات ====================
+        function showToast(text, type) {
+            reactionToast.textContent = text;
+            reactionToast.className = `reaction-toast ${type} visible`;
+        }
+
+        function hideToast() {
+            reactionToast.classList.remove('visible');
+        }
+
+        // إطلاق قلوب وتيجان وصواريخ وألعاب نارية عند الإجابة الصحيحة
+        function triggerFireworksAndCrowns(sourceEl) {
+            const rect = sourceEl.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+            const icons = ['💖', '👑', '🚀', '🎆', '✨', '🌟', '🎉'];
+
+            for (let i = 0; i < 18; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.textContent = icons[Math.floor(Math.random() * icons.length)];
+                p.style.left = `${originX}px`;
+                p.style.top = `${originY}px`;
+
+                const angle = (Math.PI * 2 * i) / 18 + (Math.random() * 0.3);
+                const velocity = 110 + Math.random() * 140;
+                const dx = Math.cos(angle) * velocity;
+                const dy = Math.sin(angle) * velocity - 40;
+                const rot = (Math.random() - 0.5) * 360;
+
+                p.style.setProperty('--dx', `${dx}px`);
+                p.style.setProperty('--dy', `${dy}px`);
+                p.style.setProperty('--rot', `${rot}deg`);
+
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1400);
+            }
+        }
+
+        // ظهور إيموجي مرح عند الإجابة الخاطئة
+        function triggerFunnyReaction(sourceEl) {
+            const rect = sourceEl.getBoundingClientRect();
+            const funnyIcons = ['🧐', '🙈', '🤭', '💡'];
+            const pop = document.createElement('div');
+            pop.className = 'funny-pop';
+            pop.textContent = funnyIcons[Math.floor(Math.random() * funnyIcons.length)];
+            pop.style.left = `${rect.left + rect.width / 2}px`;
+            pop.style.top = `${rect.top}px`;
+
+            document.body.appendChild(pop);
+            setTimeout(() => pop.remove(), 1200);
+        }
+
+        // ==================== شاشة النهاية الاحتفالية ====================
+        function openEndScreen() {
+            const endScreen = document.getElementById('endScreen');
+            document.getElementById('finalScoreText').textContent = crownsScore;
+
+            // تقييم التيجان من 5
+            const earnedCrowns = Math.max(1, Math.ceil((crownsScore / TOTAL_QUESTIONS) * 5));
+            document.getElementById('crownsDisplay').textContent = '👑'.repeat(earnedCrowns) + '⭐'.repeat(5 - earnedCrowns);
+
+            const praiseBox = document.getElementById('finalPraiseText');
+            if (crownsScore === 10) {
+                praiseBox.textContent = 'علامة كاملة! أنت ملك الفواكه الاستوائية! 🏆👑';
+            } else if (crownsScore >= 7) {
+                praiseBox.textContent = 'أداء مذهل ورائع جداً! واصل التألق 🌟🚀';
+            } else {
+                praiseBox.textContent = 'مغامرة جميلة! هيا نلعب مجدداً لجمع كل التيجان 🍍🎈';
+            }
+
+            endScreen.classList.remove('hidden');
+            playGrandFinale();
+
+            // إطلاق ألعاب نارية احتفالية في منتصف الشاشة
+            setTimeout(() => {
+                triggerFireworksAndCrowns(document.getElementById('crownsDisplay'));
+            }, 300);
+        }
+
+        // ==================== أزرار التحكم ====================
+        function resetAndStartGame() {
+            ensureAudio();
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('endScreen').classList.add('hidden');
+            questionDeck = buildUniqueQuestionDeck();
+            questionNumber = 0;
+            crownsScore = 0;
+            choicesPerRound = 2;
+            loadNextChallenge();
+        }
+
+        document.getElementById('startBtn').addEventListener('click', resetAndStartGame);
+        document.getElementById('restartBtn').addEventListener('click', resetAndStartGame);
+        document.getElementById('replayMelodyBtn').addEventListener('click', playMarimbaQuestion);
+    </script>
+</body>
+</html>
